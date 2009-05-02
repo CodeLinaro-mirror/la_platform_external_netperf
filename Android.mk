@@ -21,6 +21,7 @@ L_USE_CPU_SOURCE := netcpu_none.c
 L_COMMON_SRC := hist.h netlib.c netsh.c nettest_bsd.c nettest_dlpi.c \
   nettest_unix.c nettest_xti.c nettest_sctp.c nettest_sdp.c
 
+netserver_DLF := -DDEBUG_LOG_FILE='"/data/netperf.debug"'
 netperf_SOURCES := netperf.c $(L_COMMON_SRC) $(L_USE_CPU_SOURCE)
 netserver_SOURCES := netserver.c $(L_COMMON_SRC) $(L_USE_CPU_SOURCE)
 
@@ -36,7 +37,7 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := netserver
 LOCAL_MODULE_PATH := $(TARGET_OUT_OPTIONAL_EXECUTABLES)
 LOCAL_MODULE_TAGS := eng
-LOCAL_CFLAGS := $(L_CFLAGS)
+LOCAL_CFLAGS := $(L_CFLAGS) $(netserver_DLF)
 LOCAL_SRC_FILES := $(netserver_SOURCES)
 include $(BUILD_EXECUTABLE)
 
